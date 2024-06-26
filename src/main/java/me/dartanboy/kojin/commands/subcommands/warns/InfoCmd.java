@@ -1,6 +1,7 @@
-package me.dartanboy.kojin.commands.subcommands;
+package me.dartanboy.kojin.commands.subcommands.warns;
 
 import me.dartanboy.kojin.Kojin;
+import me.dartanboy.kojin.commands.subcommands.SubCommand;
 import me.dartanboy.kojin.constants.Permissions;
 import me.dartanboy.kojin.entities.Warning;
 import me.dartanboy.kojin.utils.Config;

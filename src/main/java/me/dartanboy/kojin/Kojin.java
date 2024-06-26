@@ -2,6 +2,10 @@ package me.dartanboy.kojin;
 
 import me.dartanboy.kojin.commands.KojinCommand;
 import me.dartanboy.kojin.commands.subcommands.*;
+import me.dartanboy.kojin.commands.subcommands.bans.BanCmd;
+import me.dartanboy.kojin.commands.subcommands.bans.UnbanCmd;
+import me.dartanboy.kojin.commands.subcommands.warns.InfoCmd;
+import me.dartanboy.kojin.commands.subcommands.warns.WarnCmd;
 import me.dartanboy.kojin.db.KojinDB;
 import me.dartanboy.kojin.db.SqliteDB;
 import me.dartanboy.kojin.listeners.JoinListener;
