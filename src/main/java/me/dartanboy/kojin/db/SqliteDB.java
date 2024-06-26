@@ -1,6 +1,7 @@
 package me.dartanboy.kojin.db;
 
 import me.dartanboy.kojin.Kojin;
+import me.dartanboy.kojin.entities.Warning;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,6 +26,7 @@ public class SqliteDB implements KojinDB{
 
     private static final String CREATE_WARNINGS_TABLE = "CREATE TABLE IF NOT EXISTS warnings (" +
             "playerUuid varchar(36) not null, " +
+            "staffUuid varchar(36) not null, " +
             "warningMessage varchar(256) not null);";
 
     private static final String SELECT_PLAYER_BY_NAME = "SELECT * FROM players WHERE " +
@@ -40,7 +42,7 @@ public class SqliteDB implements KojinDB{
             "?, ?);";
 
     private static final String INSERT_WARNING = "INSERT INTO warnings VALUES (" +
-            "?, ?);";
+            "?, ?, ?);";
 
     private static final String SELECT_WARNINGS_BY_PLAYER_UUID = "SELECT * FROM " +
             "warnings WHERE playerUuid = ?;";
@@ -188,30 +190,55 @@ public class SqliteDB implements KojinDB{
     }
 
     @Override
-    public List<String> getWarnings(UUID playerUUID) {
-        List<String> warnings = new ArrayList<>();
+    public String getNameFromUniqueId(UUID playerUUID) {
+        String playerName = null;
+        try(Connection dbConnection = getConnection()){
+            try (PreparedStatement stmt = dbConnection.prepareStatement(SELECT_PLAYER_BY_UUID)) {
+                stmt.setString(1, playerUUID.toString());
+                ResultSet rs = stmt.executeQuery();
+                if (rs.next()) {
+                    playerName = rs.getString("playerName");
+                }
+                rs.close();
+            }
+        } catch (SQLException e) {
+            plugin.getLogger().severe("Failed to load a player from the SQLite Database!");
+        }
+        return playerName;
+    }
+
+    @Override
+    public List<Warning> getWarnings(UUID playerUUID) {
+        List<Warning> warnings = new ArrayList<>();
         try(Connection dbConnection = getConnection()){
             try (PreparedStatement stmt = dbConnection
                     .prepareStatement(SELECT_WARNINGS_BY_PLAYER_UUID)) {
                 stmt.setString(1, playerUUID.toString());
                 ResultSet rs = stmt.executeQuery();
                 while (rs.next()) {
-                    warnings.add(rs.getString("warningMessage"));
+                    Warning warning = new Warning(playerUUID,
+                            "null".equalsIgnoreCase(rs.getString("staffUuid")) ?
+                                null : UUID.fromString(rs.getString("staffUuid")),
+                            rs.getString("warningMessage"));
+                    warnings.add(warning);
                 }
                 rs.close();
             }
         } catch (SQLException e) {
+            e.printStackTrace();
             plugin.getLogger().severe("Failed to load warnings from the SQLite Database!");
         }
         return warnings;
     }
 
     @Override
-    public void addWarning(UUID playerUUID, String warning) {
+    public void addWarning(UUID playerUUID, UUID staffUUID, String warning) {
         try(Connection dbConnection = getConnection()){
             try (PreparedStatement stmt = dbConnection.prepareStatement(INSERT_WARNING)) {
                 stmt.setString(1, playerUUID.toString());
-                stmt.setString(2, warning);
+                stmt.setString(2, staffUUID == null ?
+                        "null" : staffUUID.toString());
+                stmt.setString(3, warning);
                 stmt.executeUpdate();
             }
         } catch (SQLException e) {

@@ -7,8 +7,8 @@ Storage:
 Messages:
   No-Permission: '&f[&4Kojin&f] &cInsufficient permissions.'
   Incorrect-Args: '&f[&4Kojin&f] &cIncorrect args! Try &e<suggestion>'
-  Default-Ban-Message: '&f[&4Kojin&f] &cYou have been banned.'
-  Default-Warn-Message: '&f[&4Kojin&f] &cYou have been warned.'
+  Default-Ban-Message: '&cYou have been banned.'
+  Default-Warn-Message: '&cYou have been warned.'
   Player-Does-Not-Exist: '&f[&4Kojin&f] &cThat player has never joined the server!'
   On-Ban: '&f[&4Kojin&f] &e<player> &chas been &4&lbanned&c.'
   On-Unban: '&f[&4Kojin&f] &e<player> &ahas been &2&lunbanned&a.'
@@ -16,6 +16,7 @@ Messages:
   Version: '&f[&4Kojin&f] &aYou are using Kojin-<version>'
   Get-Warnings-Header: '&f[&4Kojin&f] &e<player>''s &cWarnings (<amount>)&f:'
   Get-Warnings-Format: '<num>. &c<reason>&f &7- by <staff>.'
+  Warnings-Cutoff: '&f[&4Kojin&f] &7List of warnings cut-off due to not wanting to flood chat. In the future, Kojin will paginate the results.'
   Help:
     - '&n&f[&4Kojin&f] Help Menu'
     - '&6/kojin help&f: &eDisplays this help menu'

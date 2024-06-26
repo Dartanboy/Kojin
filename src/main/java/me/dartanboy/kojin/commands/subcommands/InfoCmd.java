@@ -2,12 +2,11 @@ package me.dartanboy.kojin.commands.subcommands;
 
 import me.dartanboy.kojin.Kojin;
 import me.dartanboy.kojin.constants.Permissions;
+import me.dartanboy.kojin.entities.Warning;
 import me.dartanboy.kojin.utils.Config;
-import org.bukkit.Bukkit;
-import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 
-import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 public class InfoCmd extends SubCommand {
@@ -34,6 +33,28 @@ public class InfoCmd extends SubCommand {
         if (targetUUID == null) {
             sender.sendMessage(Config.getMessage("Player-Does-Not-Exist"));
             return true;
+        }
+
+        List<Warning> warnings = plugin.getDatabase().getWarnings(targetUUID);
+        int warningCount = warnings.size();
+
+        String warningsHeader = Config.getMessage("Get-Warnings-Header")
+                .replace("<player>", playerName)
+                .replace("<amount>", String.valueOf(warningCount));
+        sender.sendMessage(warningsHeader);
+        int num = 0;
+        for (Warning warning : warnings) {
+            if(num >= 5) {
+                sender.sendMessage(Config.getMessage("Warnings-Cutoff"));
+                break;
+            }
+            String staffName =warning.getStaffUUID() == null ?
+                    "Console" : plugin.getDatabase().getNameFromUniqueId(warning.getStaffUUID());
+            String line = Config.getMessage("Get-Warnings-Format")
+                    .replace("<num>", String.valueOf(++num))
+                    .replace("<reason>", warning.getReason())
+                    .replace("<staff>", staffName);
+            sender.sendMessage(line);
         }
 
         return true;

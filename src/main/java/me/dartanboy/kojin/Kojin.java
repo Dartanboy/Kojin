@@ -1,10 +1,7 @@
 package me.dartanboy.kojin;
 
 import me.dartanboy.kojin.commands.KojinCommand;
-import me.dartanboy.kojin.commands.subcommands.BanCmd;
-import me.dartanboy.kojin.commands.subcommands.HelpCmd;
-import me.dartanboy.kojin.commands.subcommands.UnbanCmd;
-import me.dartanboy.kojin.commands.subcommands.WarnCmd;
+import me.dartanboy.kojin.commands.subcommands.*;
 import me.dartanboy.kojin.db.KojinDB;
 import me.dartanboy.kojin.db.SqliteDB;
 import me.dartanboy.kojin.listeners.JoinListener;
@@ -37,6 +34,7 @@ public class Kojin extends JavaPlugin {
         new HelpCmd(this);
         new UnbanCmd(this);
         new WarnCmd(this);
+        new InfoCmd(this);
     }
 
     public KojinDB getDatabase() {

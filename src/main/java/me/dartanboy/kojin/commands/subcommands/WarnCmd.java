@@ -44,7 +44,8 @@ public class WarnCmd extends SubCommand {
             return true;
         }
 
-        plugin.getDatabase().addWarning(targetUUID, warnMessage.toString());
+        UUID staffUUID = sender instanceof Player player ? player.getUniqueId() : null;
+        plugin.getDatabase().addWarning(targetUUID, staffUUID, warnMessage.toString());
 
         if(Config.getToggle("Kick-On-Warn")) {
             Player player = Bukkit.getPlayer(targetUUID);
