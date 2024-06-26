@@ -31,7 +31,5 @@ build/
 ### VS Code ###
 .vscode/
 
-### SonarLint ###
-
 ### Mac OS ###
 .DS_Store
