@@ -1,0 +1,9 @@
+name: Kojin
+main: me.dartanboy.kojin.Kojin
+version: ${project.version}
+author: Dartanboy
+api-version: 1.20
+commands:
+  kojin:
+    description: Kojin base command
+    usage: /<command>
