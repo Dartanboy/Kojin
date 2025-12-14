@@ -1,0 +1,54 @@
+Settings:
+  Default-Reason: 'Unspecified'
+  Ban:
+    Punished-Message: |
+      &f[&4Kojin&f] &cYou are permanently banned.
+      &cReason: &6<reason>
+    Punisher-Message: |
+      &f[&4Kojin&f] You have &cpermanently banned &6<player>&f.
+      &cReason: &6<reason>
+  Unban:
+    Punisher-Message: '&f[&4Kojin&f] You have &aunbanned &6<player>&f.'
+  Temp-Ban:
+    Punished-Message: |
+      &f[&4Kojin&f] &cYou are temporarily banned.
+      &cReason: &6<reason>
+      &cExpires: &6<time>
+    Punisher-Message: |
+      &f[&4Kojin&f] You have &ctemporarily banned &6<player>&f.
+      &cReason: &6<reason>
+      &cExpires: &6<time>
+  Kick:
+    Punished-Message: |
+      &f[&4Kojin&f] &cYou were kicked.
+      &cReason: &6<reason>
+    Punisher-Message: |
+      &f[&4Kojin&f] You have &ckicked &6<player>&f.
+      &cReason: &6<reason>
+  History-Format-Active: |
+    &f[&c<type>&f] - &4&lACTIVE
+    &fReason: &e<reason>
+    &fCreated At: &e<created>
+    &fExpires: &e<expiry>
+    &fPunisher: &e<punisher>
+  History-Format-Expired: |
+    &f[&c<type>&f] - &7&lEXPIRED
+    &fReason: &e<reason>
+    &fCreated At: &e<created>
+    &fExpired: &e<expiry>
+    &fPunisher: &e<punisher>
+  History-Format-Revoked: |
+    &f[&c<type>&f] - &a&lREVOKED
+    &fPunishment Reason: &e<reason>
+    &fCreated At: &e<created>
+    &fPunisher: &e<punisher>
+    &fRevoked By: &e<revoker>
+Messages:
+  No-Permission: '&cInsufficient permissions.'
+  Incorrect-Args: '&cIncorrect args! Try &e<suggestion>'
+  Never-Joined: '&c<player> has never joined the server before! You cannot punish them!'
+  Cannot-Self-Punish: '&cYou cannot punish yourself!'
+  Already-Banned: '&c<player> is already permanently banned!'
+  Not-Banned: '&c<player> is not banned, so they cannot be unbanned!'
+  Not-A-Number: '&cThe input must be a number!'
+  Cannot-Kick-Offline: '&c<player> is offline and cannot be kicked!'
