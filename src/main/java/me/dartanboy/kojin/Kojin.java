@@ -30,12 +30,12 @@ public class Kojin extends JavaPlugin {
     private KojinDB createDatabase() {
         String choice = getConfig().getString("Storage.Use");
         if (choice.equalsIgnoreCase("sqlite")) {
-            return new SQLKojinDB(this);
+            return new SQLiteKojinDB(this);
         } else if (choice.equalsIgnoreCase("mysql") || choice.equalsIgnoreCase("sql")) {
             return new SQLKojinDB(this);
         } else {
             getLogger().warning(String.format("Unknown Storage Choice '%s' - Defaulting to SQLite", choice));
-            return new SQLKojinDB(this);
+            return new SQLiteKojinDB(this);
         }
     }
 }
