@@ -1,3 +1,15 @@
+Storage:
+  # SQLite (.db file in the Sorcery folder) or MySQL (if you have a MySQL server)
+  # If you have a server of another SQL implementation (e.g. Postgres, MariaDB) then choose MySQL and it will still probably work
+  # If you don't know what you're doing and only have a single server, just leave it as SQLite.
+  Use: SQLite
+  # This is only used if you choose to use MySQL
+  SQL-Info:
+    Address: 'localhost'
+    Port: '3306'
+    Database: 'schema'
+    Username: 'admin'
+    Password: 'password'
 Settings:
   Default-Reason: 'Unspecified'
   Ban:
