@@ -7,13 +7,6 @@ Settings:
     Punisher-Message: |
       &f[&4Kojin&f] You have &cpermanently banned &6<player>&f.
       &cReason: &6<reason>
-  Mute:
-    Punished-Message: |
-      &f[&4Kojin&f] &cYou are permanently banned.
-      &cReason: &6<reason>
-    Punisher-Message: |
-      &f[&4Kojin&f] You have &cpermanently banned &6<player>&f.
-      &cReason: &6<reason>
   Unban:
     Punisher-Message: '&f[&4Kojin&f] You have &aunbanned &6<player>&f.'
   Temp-Ban:
@@ -25,6 +18,16 @@ Settings:
       &f[&4Kojin&f] You have &ctemporarily banned &6<player>&f.
       &cReason: &6<reason>
       &cExpires: &6<time>
+  Mute:
+    Punished-Message: |
+      &f[&4Kojin&f] &cYou are permanently muted.
+      &cReason: &6<reason>
+    Punisher-Message: |
+      &f[&4Kojin&f] You have &cpermanently muted &6<player>&f.
+      &cReason: &6<reason>
+  Unmute:
+    Punished-Message: '&f[&4Kojin&f] You have been &aunmuted&f.'
+    Punisher-Message: '&f[&4Kojin&f] You have &aunmuted &6<player>&f.'
   Temp-Mute:
     Punished-Message: |
       &f[&4Kojin&f] &cYou are temporarily muted.
@@ -34,9 +37,6 @@ Settings:
       &f[&4Kojin&f] You have &ctemporarily muted &6<player>&f.
       &cReason: &6<reason>
       &cExpires: &6<time>
-  Unmute:
-    Punished-Message: '&f[&4Kojin&f] You have been &aunmuted&f.'
-    Punisher-Message: '&f[&4Kojin&f] You have &aunmuted &6<player>&f.'
   Kick:
     Punished-Message: |
       &f[&4Kojin&f] &cYou were kicked.
