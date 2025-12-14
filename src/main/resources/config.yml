@@ -11,73 +11,93 @@ Storage:
     Username: 'admin'
     Password: 'password'
 Settings:
+  # If a Punishment is given without a reason, what should show?
   Default-Reason: 'Unspecified'
   Ban:
+    # What message should be given to the banned player? (This is the ban screen)
     Punished-Message: |
       &f[&4Kojin&f] &cYou are permanently banned.
       &cReason: &6<reason>
+    # What message should be given to the punisher? (typically a staff member or the console)
     Punisher-Message: |
       &f[&4Kojin&f] You have &cpermanently banned &6<player>&f.
       &cReason: &6<reason>
   Unban:
+    # What message should be given to the unbanner? (typically a staff member or the console)
     Punisher-Message: '&f[&4Kojin&f] You have &aunbanned &6<player>&f.'
   Temp-Ban:
+    # What message should be given to the banned player? (This is the ban screen)
     Punished-Message: |
       &f[&4Kojin&f] &cYou are temporarily banned.
       &cReason: &6<reason>
       &cExpires: &6<time>
+    # What message should be given to the punisher? (typically a staff member or the console)
     Punisher-Message: |
       &f[&4Kojin&f] You have &ctemporarily banned &6<player>&f.
       &cReason: &6<reason>
       &cExpires: &6<time>
   IP-Ban:
+    # What message should be given to the banned player? (This is the ban screen)
     Punished-Message: |
       &f[&4Kojin&f] &cYou are permanently ip-banned.
       &cReason: &6<reason>
+    # What message should be given to the punisher? (typically a staff member or the console)
     Punisher-Message: |
       &f[&4Kojin&f] You have &cpermanently ip-banned &6<player>&f.
       &cIP: &6<ip>
       &cReason: &6<reason>
   IP-Unban:
+    # What message should be given to the unbanner? (typically a staff member or the console)
     Punisher-Message: '&f[&4Kojin&f] You have &aunbanned &6<player>''s IP (<ip>)&f.'
   Mute:
+    # What message should be given to the muted player?
     Punished-Message: |
       &f[&4Kojin&f] &cYou are permanently muted.
       &cReason: &6<reason>
+    # What message should be given to the punisher? (typically a staff member or the console)
     Punisher-Message: |
       &f[&4Kojin&f] You have &cpermanently muted &6<player>&f.
       &cReason: &6<reason>
   Unmute:
+    # What message should be given to the unmuted player?
     Punished-Message: '&f[&4Kojin&f] You have been &aunmuted&f.'
+    # What message should be given to the unmuter? (typically a staff member or the console)
     Punisher-Message: '&f[&4Kojin&f] You have &aunmuted &6<player>&f.'
   Temp-Mute:
+    # What message should be given to the muted player?
     Punished-Message: |
       &f[&4Kojin&f] &cYou are temporarily muted.
       &cReason: &6<reason>
       &cExpires: &6<time>
+    # What message should be given to the punisher? (typically a staff member or the console)
     Punisher-Message: |
       &f[&4Kojin&f] You have &ctemporarily muted &6<player>&f.
       &cReason: &6<reason>
       &cExpires: &6<time>
   Kick:
+    # What message should be given to the kicked player? (This is the kick screen)
     Punished-Message: |
       &f[&4Kojin&f] &cYou were kicked.
       &cReason: &6<reason>
+    # What message should be given to the punisher? (typically a staff member or the console)
     Punisher-Message: |
       &f[&4Kojin&f] You have &ckicked &6<player>&f.
       &cReason: &6<reason>
+  # What ongoing punishments look like in /kojin history
   History-Format-Active: |
     &f[&c<type>&f] - &4&lACTIVE
     &fReason: &e<reason>
     &fCreated At: &e<created>
     &fExpires: &e<expiry>
     &fPunisher: &e<punisher>
+  # What expired punishments look like in /kojin history
   History-Format-Expired: |
     &f[&c<type>&f] - &7&lEXPIRED
     &fReason: &e<reason>
     &fCreated At: &e<created>
     &fExpired: &e<expiry>
     &fPunisher: &e<punisher>
+  # What revoked punishments look like in /kojin history
   History-Format-Revoked: |
     &f[&c<type>&f] - &a&lREVOKED
     &fPunishment Reason: &e<reason>
