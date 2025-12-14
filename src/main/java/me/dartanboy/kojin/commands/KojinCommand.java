@@ -55,6 +55,10 @@ public class KojinCommand implements CommandExecutor {
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Ban <player> for <duration>, optionally give a reason");
         sender.sendMessage(ChatColor.YELLOW + "/kojin unban <player>" +
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Unban <player>");
+        sender.sendMessage(ChatColor.YELLOW + "/kojin banip <player> [reason]" +
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "Ban <player>'s IP, optionally give a reason");
+        sender.sendMessage(ChatColor.YELLOW + "/kojin unbanip <player>" +
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "Unban <player>'s IP");
         sender.sendMessage(ChatColor.YELLOW + "/kojin mute <player> [reason]" +
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Mute <player>, optionally give a reason");
         sender.sendMessage(ChatColor.YELLOW + "/kojin tempmute <player> <duration> [reason]" +
