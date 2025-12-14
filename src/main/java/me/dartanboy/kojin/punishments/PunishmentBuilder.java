@@ -59,6 +59,11 @@ public class PunishmentBuilder {
         return this;
     }
 
+    public PunishmentBuilder active(boolean active) {
+        this.active = active;
+        return this;
+    }
+
     public Punishment build() {
         return new Punishment(this);
     }
