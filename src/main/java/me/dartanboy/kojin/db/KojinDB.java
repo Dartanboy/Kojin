@@ -19,11 +19,9 @@ public interface KojinDB {
 
     void unbanIp(String ip);
 
+    List<Punishment> getIPBans(String ip);
+
     void setPunishmentInactive(UUID punishmentId, UUID revokerUUID);
 
     void deletePunishment(UUID punishmentId);
-
-    void registerIp(UUID playerUUID, String ip);
-
-    List<String> getIps(UUID playerUUID);
 }

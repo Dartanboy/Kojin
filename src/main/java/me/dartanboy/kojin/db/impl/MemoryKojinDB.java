@@ -9,7 +9,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class MemoryKojinDB implements KojinDB {
     private final Map<UUID, List<Punishment>> punishments = new ConcurrentHashMap<>();
-    private final Map<UUID, List<String>> ipMap = new ConcurrentHashMap<>();
     private final Set<String> bannedIps = ConcurrentHashMap.newKeySet();
     private final Map<String, String> ipBanReasons = new ConcurrentHashMap<>();
 
@@ -50,6 +49,11 @@ public class MemoryKojinDB implements KojinDB {
     }
 
     @Override
+    public List<Punishment> getIPBans(String ip) {
+        return List.of();
+    }
+
+    @Override
     public void setPunishmentInactive(UUID punishmentId, UUID revokerUUID) {
         for (List<Punishment> list : punishments.values()) {
             for (Punishment punishment : list) {
@@ -67,20 +71,5 @@ public class MemoryKojinDB implements KojinDB {
         for (List<Punishment> list : punishments.values()) {
             list.removeIf(p -> p.getPunishmentId().equals(punishmentId));
         }
-    }
-
-    @Override
-    public void registerIp(UUID playerUUID, String ip) {
-        List<String> list = ipMap.computeIfAbsent(playerUUID, k -> new CopyOnWriteArrayList<>());
-        if (!list.contains(ip)) {
-            list.add(ip);
-        }
-    }
-
-    @Override
-    public List<String> getIps(UUID playerUUID) {
-        return Collections.unmodifiableList(
-                ipMap.getOrDefault(playerUUID, Collections.emptyList())
-        );
     }
 }
