@@ -48,7 +48,7 @@ public class KojinCommand implements CommandExecutor {
             return;
         }
 
-        sender.sendMessage("=-=-= " + ChatColor.GOLD + "Kojin Help Menu" + ChatColor.RESET + " =-=-=");
+        sender.sendMessage(ChatColor.BLUE + "=-=-= " + ChatColor.GOLD + "Kojin Help Menu" + ChatColor.BLUE + " =-=-=");
         sender.sendMessage(ChatColor.YELLOW + "/kojin ban <player> [reason]" +
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Ban <player>, optionally give a reason");
         sender.sendMessage(ChatColor.YELLOW + "/kojin tempban <player> <duration> [reason]" +
@@ -58,7 +58,9 @@ public class KojinCommand implements CommandExecutor {
         sender.sendMessage(ChatColor.YELLOW + "/kojin mute <player> [reason]" +
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Mute <player>, optionally give a reason");
         sender.sendMessage(ChatColor.YELLOW + "/kojin tempmute <player> <duration> [reason]" +
-                ChatColor.WHITE + " - " + ChatColor.GOLD + "Mute <player> fpr <duration>, optionally give a reason");
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "Mute <player> for <duration>, optionally give a reason");
+        sender.sendMessage(ChatColor.YELLOW + "/kojin unmute <player>" +
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "unmute <player>");
         sender.sendMessage(ChatColor.YELLOW + "/kojin kick <player> [reason]" +
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Kick <player>, optionally give a reason");
         sender.sendMessage(ChatColor.YELLOW + "/kojin history <player> [page]" + ChatColor.WHITE + " - " +
