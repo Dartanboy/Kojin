@@ -51,8 +51,16 @@ public class KojinCommand implements CommandExecutor {
         sender.sendMessage("=-=-= " + ChatColor.GOLD + "Kojin Help Menu" + ChatColor.RESET + " =-=-=");
         sender.sendMessage(ChatColor.YELLOW + "/kojin ban <player> [reason]" +
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Ban <player>, optionally give a reason");
+        sender.sendMessage(ChatColor.YELLOW + "/kojin tempban <player> <duration> [reason]" +
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "Ban <player> for <duration>, optionally give a reason");
         sender.sendMessage(ChatColor.YELLOW + "/kojin unban <player>" +
                 ChatColor.WHITE + " - " + ChatColor.GOLD + "Unban <player>");
+        sender.sendMessage(ChatColor.YELLOW + "/kojin mute <player> [reason]" +
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "Mute <player>, optionally give a reason");
+        sender.sendMessage(ChatColor.YELLOW + "/kojin tempmute <player> <duration> [reason]" +
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "Mute <player> fpr <duration>, optionally give a reason");
+        sender.sendMessage(ChatColor.YELLOW + "/kojin kick <player> [reason]" +
+                ChatColor.WHITE + " - " + ChatColor.GOLD + "Kick <player>, optionally give a reason");
         sender.sendMessage(ChatColor.YELLOW + "/kojin history <player> [page]" + ChatColor.WHITE + " - " +
                 ChatColor.GOLD + "Show punishment history for <player>");
         sender.sendMessage(ChatColor.YELLOW + "/kojin help" + ChatColor.WHITE + " - " +
@@ -244,6 +252,96 @@ public class KojinCommand implements CommandExecutor {
         punisher.tempban(sender, target, targetName, reason, durationMillis);
     }
 
+    private void handleMute(CommandSender sender, String[] args) {
+        if (!checkPermission(sender, "kojin.mute")) {
+            return;
+        }
+
+        if (args.length < 2) {
+            sendSuggestion(sender, "/kojin mute <player> [reason]");
+            return;
+        }
+
+        String targetName = args[1];
+        String reason = args.length >= 3
+                ? String.join(" ", Arrays.copyOfRange(args, 2, args.length))
+                : plugin.getConfig().getString("Settings.Default-Reason");
+
+
+        OfflinePlayer target = OfflineUtils.getOfflinePlayerIfCached(targetName);
+        if (target == null) {
+            sender.sendMessage(
+                    StringUtils.colorize(plugin.getConfig().getString("Messages.Never-Joined"))
+                            .replace("<player>", targetName)
+            );
+            return;
+        }
+
+        if (sender instanceof Player player && player.getUniqueId().equals(target.getUniqueId())) {
+            sender.sendMessage(StringUtils.colorize(plugin.getConfig().getString("Messages.Cannot-Self-Punish")));
+            return;
+        }
+
+        punisher.mute(sender, target, targetName, reason);
+    }
+
+    private void handleTempmute(CommandSender sender, String[] args) {
+        if (!checkPermission(sender, "kojin.tempmute")) {
+            return;
+        }
+
+        if (args.length < 3) {
+            sendSuggestion(sender, "/kojin tempmute <player> <duration> [reason]");
+            return;
+        }
+
+        String targetName = args[1];
+        String durationString = args[2];
+        long durationMillis = TimeUtils.parseDuration(durationString);
+        String reason = args.length >= 4
+                ? String.join(" ", Arrays.copyOfRange(args, 3, args.length))
+                : plugin.getConfig().getString("Settings.Default-Reason");
+
+
+        OfflinePlayer target = OfflineUtils.getOfflinePlayerIfCached(targetName);
+        if (target == null) {
+            sender.sendMessage(
+                    StringUtils.colorize(plugin.getConfig().getString("Messages.Never-Joined"))
+                            .replace("<player>", targetName)
+            );
+            return;
+        }
+
+        if (sender instanceof Player player && player.getUniqueId().equals(target.getUniqueId())) {
+            sender.sendMessage(StringUtils.colorize(plugin.getConfig().getString("Messages.Cannot-Self-Punish")));
+            return;
+        }
+
+        punisher.tempmute(sender, target, targetName, reason, durationMillis);
+    }
+
+    private void handleUnmute(CommandSender sender, String[] args) {
+        if (!checkPermission(sender, "kojin.unmute")) {
+            return;
+        }
+
+        if (args.length < 2) {
+            sendSuggestion(sender, "/kojin unmute <player>");
+            return;
+        }
+
+        String targetName = args[1];
+
+        OfflinePlayer target = OfflineUtils.getOfflinePlayerIfCached(targetName);
+
+        if (target == null) {
+            // TODO: Cache in Kojin database instead of depending on Bukkit's deprecated method, but we can do this later
+            target = Bukkit.getOfflinePlayer(targetName);
+        }
+
+        punisher.unmute(sender, target, targetName);
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (args.length == 0) {
@@ -271,6 +369,15 @@ public class KojinCommand implements CommandExecutor {
                 return true;
             case "kick":
                 handleKick(sender, args);
+                return true;
+            case "mute":
+                handleMute(sender, args);
+                return true;
+            case "tempmute":
+                handleTempmute(sender, args);
+                return true;
+            case "unmute":
+                handleUnmute(sender, args);
                 return true;
             default:
                 sendSuggestion(sender, "/kojin help");

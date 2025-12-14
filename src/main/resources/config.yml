@@ -7,6 +7,13 @@ Settings:
     Punisher-Message: |
       &f[&4Kojin&f] You have &cpermanently banned &6<player>&f.
       &cReason: &6<reason>
+  Mute:
+    Punished-Message: |
+      &f[&4Kojin&f] &cYou are permanently banned.
+      &cReason: &6<reason>
+    Punisher-Message: |
+      &f[&4Kojin&f] You have &cpermanently banned &6<player>&f.
+      &cReason: &6<reason>
   Unban:
     Punisher-Message: '&f[&4Kojin&f] You have &aunbanned &6<player>&f.'
   Temp-Ban:
@@ -18,6 +25,18 @@ Settings:
       &f[&4Kojin&f] You have &ctemporarily banned &6<player>&f.
       &cReason: &6<reason>
       &cExpires: &6<time>
+  Temp-Mute:
+    Punished-Message: |
+      &f[&4Kojin&f] &cYou are temporarily muted.
+      &cReason: &6<reason>
+      &cExpires: &6<time>
+    Punisher-Message: |
+      &f[&4Kojin&f] You have &ctemporarily muted &6<player>&f.
+      &cReason: &6<reason>
+      &cExpires: &6<time>
+  Unmute:
+    Punished-Message: '&f[&4Kojin&f] You have been &aunmuted&f.'
+    Punisher-Message: '&f[&4Kojin&f] You have &aunmuted &6<player>&f.'
   Kick:
     Punished-Message: |
       &f[&4Kojin&f] &cYou were kicked.
@@ -48,7 +67,9 @@ Messages:
   Incorrect-Args: '&cIncorrect args! Try &e<suggestion>'
   Never-Joined: '&c<player> has never joined the server before! You cannot punish them!'
   Cannot-Self-Punish: '&cYou cannot punish yourself!'
-  Already-Banned: '&c<player> is already permanently banned!'
+  Already-Banned: '&c<player> is already banned!'
+  Already-Muted: '&c<player> is already muted!'
   Not-Banned: '&c<player> is not banned, so they cannot be unbanned!'
+  Not-Muted: '&c<player> is not muted, so they cannot be unmuted!'
   Not-A-Number: '&cThe input must be a number!'
   Cannot-Kick-Offline: '&c<player> is offline and cannot be kicked!'

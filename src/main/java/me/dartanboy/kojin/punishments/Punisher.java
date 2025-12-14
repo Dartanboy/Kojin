@@ -132,4 +132,102 @@ public class Punisher {
                 .replace("<time>", punishment.getExpiryAsString());
         source.sendMessage(message);
     }
+
+    public void unmute(CommandSender source, OfflinePlayer target, String targetName) {
+        UUID uuid = target.getUniqueId();
+        UUID sourceUUID = (source instanceof Player player) ? player.getUniqueId() : null;
+
+        Optional<Punishment> activeMute = plugin.getPunishmentService().getActiveMute(uuid);
+        Optional<Punishment> activeTempMute = plugin.getPunishmentService().getActiveTempMute(uuid);
+        if (activeMute.isEmpty() && activeTempMute.isEmpty()) {
+            source.sendMessage(
+                    StringUtils.colorize(plugin.getConfig().getString("Messages.Not-Muted"))
+                            .replace("<player>", targetName)
+            );
+            return;
+        }
+
+        activeMute.ifPresent(ban -> plugin.getPunishmentService().setPunishmentInactive(ban.getPunishmentId(), sourceUUID));
+        activeTempMute.ifPresent(ban -> plugin.getPunishmentService().setPunishmentInactive(ban.getPunishmentId(), sourceUUID));
+
+        if (target.isOnline() && target.getPlayer() != null) {
+            String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Unmute.Punished-Message"));
+            target.getPlayer().sendMessage(message);
+        }
+
+        String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Unmute.Punisher-Message"))
+                .replace("<player>", target.getName() != null ? target.getName() : targetName);
+
+        source.sendMessage(message);
+    }
+
+    public void mute(CommandSender source, OfflinePlayer target, String targetName, String reason) {
+        UUID uuid = target.getUniqueId();
+        UUID sourceUUID = (source instanceof Player staff) ? staff.getUniqueId() : null;
+        long expiry = -1;
+
+        if (plugin.getPunishmentService().getActiveMute(uuid).isPresent()) {
+            source.sendMessage(StringUtils.colorize(plugin.getConfig().getString("Messages.Already-Muted"))
+                    .replace("<player>", targetName));
+            return;
+        }
+
+        PunishmentBuilder builder = new PunishmentBuilder()
+                .type(PunishmentType.MUTE)
+                .player(uuid)
+                .punisher(sourceUUID)
+                .reason(reason)
+                .expiresAt(expiry);
+
+        plugin.getPunishmentService().addPunishment(uuid, builder.build());
+
+        if (target.isOnline() && target.getPlayer() != null) {
+            String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Mute.Punished-Message"))
+                    .replace("<reason>", reason);
+            target.getPlayer().sendMessage(message);
+        }
+
+        String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Mute.Punisher-Message"))
+                .replace("<player>", target.getName() != null ? target.getName() : targetName)
+                .replace("<reason>", reason);
+        source.sendMessage(message);
+    }
+
+    public void tempmute(CommandSender source, OfflinePlayer target, String targetName, String reason, long durationMillis) {
+        UUID uuid = target.getUniqueId();
+        UUID sourceUUID = (source instanceof Player staff) ? staff.getUniqueId() : null;
+        long expiry = System.currentTimeMillis() + durationMillis;
+
+        if (plugin.getPunishmentService().getActiveMute(uuid).isPresent() ||
+                plugin.getPunishmentService().getActiveTempMute(uuid).isPresent()) {
+            source.sendMessage(StringUtils.colorize(plugin.getConfig().getString("Messages.Already-Muted"))
+                    .replace("<player>", targetName));
+            return;
+        }
+
+        Punishment punishment = new PunishmentBuilder()
+                .type(PunishmentType.TEMP_MUTE)
+                .player(uuid)
+                .punisher(sourceUUID)
+                .reason(reason)
+                .expiresAt(expiry)
+                .build();
+
+        plugin.getPunishmentService().addPunishment(uuid, punishment);
+
+        if (target.isOnline() && target.getPlayer() != null) {
+            String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Temp-Mute.Punished-Message"))
+                    .replace("<reason>", reason)
+                    .replace("<time>", punishment.getExpiryAsString());
+            target.getPlayer().sendMessage(message);
+        }
+
+        String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Temp-Mute.Punisher-Message"))
+                .replace("<player>", target.getName() != null ? target.getName() : targetName)
+                .replace("<reason>", reason)
+                .replace("<time>", punishment.getExpiryAsString());
+        source.sendMessage(message);
+    }
+
+
 }

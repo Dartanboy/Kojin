@@ -51,6 +51,20 @@ public class PunishmentService {
                 .findFirst();
     }
 
+    public Optional<Punishment> getActiveMute(UUID uuid) {
+        return getPunishments(uuid).stream()
+                .filter(p -> !p.isExpired())
+                .filter(p -> p.getPunishmentType() == PunishmentType.MUTE)
+                .findFirst();
+    }
+
+    public Optional<Punishment> getActiveTempMute(UUID uuid) {
+        return getPunishments(uuid).stream()
+                .filter(p -> !p.isExpired())
+                .filter(p -> p.getPunishmentType() == PunishmentType.TEMP_MUTE)
+                .findFirst();
+    }
+
     public void addPunishment(UUID uuid, Punishment punishment) {
         pendingPunishments
                 .computeIfAbsent(uuid, k -> new CopyOnWriteArrayList<>())

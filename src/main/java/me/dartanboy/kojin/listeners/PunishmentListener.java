@@ -2,13 +2,13 @@ package me.dartanboy.kojin.listeners;
 
 import me.dartanboy.kojin.Kojin;
 import me.dartanboy.kojin.punishments.Punishment;
-import me.dartanboy.kojin.punishments.PunishmentType;
 import me.dartanboy.kojin.utils.StringUtils;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -40,6 +40,31 @@ public class PunishmentListener implements Listener {
                     .replace("<reason>", ban.getReason())
                     .replace("<time>", ban.getExpiryAsString());
             event.setKickMessage(message);
+        });
+    }
+
+    @EventHandler
+    public void onChat(AsyncPlayerChatEvent event) {
+        Player player = event.getPlayer();
+        UUID uuid = player.getUniqueId();
+
+        Optional<Punishment> activeMute = plugin.getPunishmentService().getActiveMute(uuid);
+        if (activeMute.isPresent()) {
+            event.setCancelled(true);
+            Punishment mute = activeMute.get();
+            String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Mute.Punished-Message"))
+                    .replace("<reason>", mute.getReason());
+            player.sendMessage(message);
+            return;
+        }
+
+        Optional<Punishment> activeTempMute = plugin.getPunishmentService().getActiveTempMute(uuid);
+        activeTempMute.ifPresent(mute -> {
+            event.setCancelled(true);
+            String message = StringUtils.colorize(plugin.getConfig().getString("Settings.Temp-Mute.Punished-Message"))
+                    .replace("<reason>", mute.getReason())
+                    .replace("<time>", mute.getExpiryAsString());
+            player.sendMessage(message);
         });
     }
 }
