@@ -28,7 +28,7 @@ public class SQLKojinDB implements KojinDB {
             try (Statement stmt = connection.createStatement()) {
 
                 stmt.executeUpdate("""
-                    CREATE TABLE IF NOT EXISTS punishments (
+                    CREATE TABLE IF NOT EXISTS kojin_punishments (
                         punishment_id VARCHAR(36) PRIMARY KEY,
                         player_uuid VARCHAR(36) NOT NULL,
                         type VARCHAR(32) NOT NULL,
@@ -43,7 +43,7 @@ public class SQLKojinDB implements KojinDB {
                 """);
 
                 stmt.executeUpdate("""
-                    CREATE TABLE IF NOT EXISTS ip_bans (
+                    CREATE TABLE IF NOT EXISTS kojin_ip_bans (
                         ip VARCHAR(45) PRIMARY KEY,
                         reason TEXT NOT NULL
                     )
@@ -83,7 +83,7 @@ public class SQLKojinDB implements KojinDB {
 
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement(
-                    "SELECT * FROM punishments WHERE player_uuid = ?"
+                    "SELECT * FROM kojin_punishments WHERE player_uuid = ?"
             )) {
                 ps.setString(1, playerUUID.toString());
                 ResultSet rs = ps.executeQuery();
@@ -104,7 +104,7 @@ public class SQLKojinDB implements KojinDB {
     public void addPunishment(UUID playerUUID, Punishment punishment) {
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement("""
-                INSERT INTO punishments (
+                INSERT INTO kojin_punishments (
                     punishment_id, player_uuid, type, punisher_uuid,
                     revoker_uuid, reason, ip, created_at, expires_at, active
                 ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -133,7 +133,7 @@ public class SQLKojinDB implements KojinDB {
     public boolean isBanned(String ip) {
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement(
-                    "SELECT 1 FROM ip_bans WHERE ip = ?"
+                    "SELECT 1 FROM kojin_ip_bans WHERE ip = ?"
             )) {
                 ps.setString(1, ip);
                 return ps.executeQuery().next();
@@ -149,7 +149,7 @@ public class SQLKojinDB implements KojinDB {
     public String getBanReason(String ip) {
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement(
-                    "SELECT reason FROM ip_bans WHERE ip = ?"
+                    "SELECT reason FROM kojin_ip_bans WHERE ip = ?"
             )) {
                 ps.setString(1, ip);
                 ResultSet rs = ps.executeQuery();
@@ -168,7 +168,7 @@ public class SQLKojinDB implements KojinDB {
     public void banIp(String ip, String reason) {
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement("""
-                INSERT INTO ip_bans (ip, reason)
+                INSERT INTO kojin_ip_bans (ip, reason)
                 VALUES (?, ?)
                 ON DUPLICATE KEY UPDATE reason = VALUES(reason)
             """)) {
@@ -186,7 +186,7 @@ public class SQLKojinDB implements KojinDB {
     public void unbanIp(String ip) {
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement(
-                    "DELETE FROM ip_bans WHERE ip = ?"
+                    "DELETE FROM kojin_ip_bans WHERE ip = ?"
             )) {
                 ps.setString(1, ip);
                 ps.executeUpdate();
@@ -203,7 +203,7 @@ public class SQLKojinDB implements KojinDB {
 
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement(
-                    "SELECT * FROM punishments WHERE ip = ? AND type = ?"
+                    "SELECT * FROM kojin_punishments WHERE ip = ? AND type = ?"
             )) {
                 ps.setString(1, ip);
                 ps.setString(2, PunishmentType.IP_BAN.name());
@@ -243,7 +243,7 @@ public class SQLKojinDB implements KojinDB {
     public void deletePunishment(UUID punishmentId) {
         try (Connection connection = getConnection()) {
             try (PreparedStatement ps = connection.prepareStatement(
-                    "DELETE FROM punishments WHERE punishment_id = ?"
+                    "DELETE FROM kojin_punishments WHERE punishment_id = ?"
             )) {
                 ps.setString(1, punishmentId.toString());
                 ps.executeUpdate();

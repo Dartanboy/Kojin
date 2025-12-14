@@ -15,7 +15,7 @@ public class Kojin extends JavaPlugin {
     public void onEnable() {
         saveDefaultConfig();
 
-        KojinDB db = new SQLiteKojinDB(this);
+        KojinDB db = createDatabase();
         punishmentService = new PunishmentService(this, db);
 
         getCommand("kojin").setExecutor(new KojinCommand(this));
