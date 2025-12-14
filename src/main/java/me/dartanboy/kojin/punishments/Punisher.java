@@ -229,5 +229,61 @@ public class Punisher {
         source.sendMessage(message);
     }
 
+    public void banip(CommandSender source, Player target, String reason) {
+        UUID uuid = target.getUniqueId();
+        UUID sourceUUID = (source instanceof Player staff) ? staff.getUniqueId() : null;
+        String ip = target.getAddress().getAddress().getHostAddress();
+        long expiry = -1;
+
+        if (!plugin.getPunishmentService().isIPBanned(ip)) {
+            plugin.getPunishmentService().banIP(ip, reason);
+        }
+
+        PunishmentBuilder builder = new PunishmentBuilder()
+                .type(PunishmentType.IP_BAN)
+                .player(uuid)
+                .punisher(sourceUUID)
+                .reason(reason)
+                .expiresAt(expiry)
+                .ip(ip);
+
+        plugin.getPunishmentService().addPunishment(uuid, builder.build());
+
+        String message = StringUtils.colorize(plugin.getConfig().getString("Settings.IP-Ban.Punished-Message"))
+                .replace("<reason>", reason);
+        target.kickPlayer(message);
+
+        String message2 = StringUtils.colorize(plugin.getConfig().getString("Settings.IP-Ban.Punisher-Message"))
+                .replace("<player>", target.getName())
+                .replace("<ip>", ip)
+                .replace("<reason>", reason);
+        source.sendMessage(message2);
+    }
+
+    public void unbanip(CommandSender source, OfflinePlayer target, String targetName) {
+        UUID uuid = target.getUniqueId();
+        UUID sourceUUID = (source instanceof Player player) ? player.getUniqueId() : null;
+
+        Optional<Punishment> activeIPBan = plugin.getPunishmentService().getActiveIPBan(uuid);
+        if (activeIPBan.isEmpty()) {
+            source.sendMessage(
+                    StringUtils.colorize(plugin.getConfig().getString("Messages.Not-IP-Banned"))
+                            .replace("<player>", targetName)
+            );
+            return;
+        }
+
+        activeIPBan.ifPresent(ban -> {
+            plugin.getPunishmentService().setPunishmentInactive(ban.getPunishmentId(), sourceUUID);
+            plugin.getPunishmentService().unbanIP(ban.getIP());
+        });
+
+
+        String message = StringUtils.colorize(plugin.getConfig().getString("Settings.IP-Unban.Punisher-Message"))
+                .replace("<player>", target.getName() != null ? target.getName() : targetName)
+                .replace("<ip>", activeIPBan.get().getIP());
+
+        source.sendMessage(message);
+    }
 
 }

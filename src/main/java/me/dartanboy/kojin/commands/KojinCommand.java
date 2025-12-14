@@ -103,6 +103,79 @@ public class KojinCommand implements CommandExecutor {
         punisher.ban(sender, target, targetName, reason);
     }
 
+    private void handleBanIP(CommandSender sender, String[] args) {
+        if (!checkPermission(sender, "kojin.banip")) {
+            return;
+        }
+
+        if (args.length < 2) {
+            sendSuggestion(sender, "/kojin banip <player> [reason]");
+            return;
+        }
+
+        String reason = args.length >= 3
+                ? String.join(" ", Arrays.copyOfRange(args, 2, args.length))
+                : plugin.getConfig().getString("Settings.Default-Reason");
+
+        Player target = Bukkit.getPlayer(args[1]);
+        if (target == null) {
+            sender.sendMessage(StringUtils.colorize(plugin.getConfig().getString("Messages.Cannot-Ban-IP"))
+                    .replace("<player>", args[1]));
+            return;
+        }
+
+        if (sender instanceof Player player && player.getUniqueId().equals(target.getUniqueId())) {
+            sender.sendMessage(StringUtils.colorize(plugin.getConfig().getString("Messages.Cannot-Self-Punish")));
+            return;
+        }
+
+        punisher.banip(sender, target, reason);
+    }
+
+    private void handleUnban(CommandSender sender, String[] args) {
+        if (!checkPermission(sender, "kojin.unban")) {
+            return;
+        }
+
+        if (args.length < 2) {
+            sendSuggestion(sender, "/kojin unban <player>");
+            return;
+        }
+
+        String targetName = args[1];
+
+        OfflinePlayer target = OfflineUtils.getOfflinePlayerIfCached(targetName);
+
+        if (target == null) {
+            // TODO: Cache in Kojin database instead of depending on Bukkit's deprecated method, but we can do this later
+            target = Bukkit.getOfflinePlayer(targetName);
+        }
+
+        punisher.unban(sender, target, targetName);
+    }
+
+    private void handleUnbanIP(CommandSender sender, String[] args) {
+        if (!checkPermission(sender, "kojin.unbanip")) {
+            return;
+        }
+
+        if (args.length < 2) {
+            sendSuggestion(sender, "/kojin unbanip <player>");
+            return;
+        }
+
+        String targetName = args[1];
+
+        OfflinePlayer target = OfflineUtils.getOfflinePlayerIfCached(targetName);
+
+        if (target == null) {
+            // TODO: Cache in Kojin database instead of depending on Bukkit's deprecated method, but we can do this later
+            target = Bukkit.getOfflinePlayer(targetName);
+        }
+
+        punisher.unbanip(sender, target, targetName);
+    }
+
     private void handleKick(CommandSender sender, String[] args) {
         if (!checkPermission(sender, "kojin.kick")) {
             return;
@@ -134,28 +207,6 @@ public class KojinCommand implements CommandExecutor {
         }
 
         punisher.kick(sender, target, reason);
-    }
-
-    private void handleUnban(CommandSender sender, String[] args) {
-        if (!checkPermission(sender, "kojin.unban")) {
-            return;
-        }
-
-        if (args.length < 2) {
-            sendSuggestion(sender, "/kojin unban <player>");
-            return;
-        }
-
-        String targetName = args[1];
-
-        OfflinePlayer target = OfflineUtils.getOfflinePlayerIfCached(targetName);
-
-        if (target == null) {
-            // TODO: Cache in Kojin database instead of depending on Bukkit's deprecated method, but we can do this later
-            target = Bukkit.getOfflinePlayer(targetName);
-        }
-
-        punisher.unban(sender, target, targetName);
     }
 
     private void handleHistory(CommandSender sender, String[] args) {
@@ -380,6 +431,12 @@ public class KojinCommand implements CommandExecutor {
                 return true;
             case "unmute":
                 handleUnmute(sender, args);
+                return true;
+            case "banip":
+                handleBanIP(sender, args);
+                return true;
+            case "unbanip":
+                handleUnbanIP(sender, args);
                 return true;
             default:
                 sendSuggestion(sender, "/kojin help");

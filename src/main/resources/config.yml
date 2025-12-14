@@ -18,6 +18,16 @@ Settings:
       &f[&4Kojin&f] You have &ctemporarily banned &6<player>&f.
       &cReason: &6<reason>
       &cExpires: &6<time>
+  IP-Ban:
+    Punished-Message: |
+      &f[&4Kojin&f] &cYou are permanently ip-banned.
+      &cReason: &6<reason>
+    Punisher-Message: |
+      &f[&4Kojin&f] You have &cpermanently ip-banned &6<player>&f.
+      &cIP: &6<ip>
+      &cReason: &6<reason>
+  IP-Unban:
+    Punisher-Message: '&f[&4Kojin&f] You have &aunbanned &6<player>''s IP (<ip>)&f.'
   Mute:
     Punished-Message: |
       &f[&4Kojin&f] &cYou are permanently muted.
@@ -68,8 +78,11 @@ Messages:
   Never-Joined: '&c<player> has never joined the server before! You cannot punish them!'
   Cannot-Self-Punish: '&cYou cannot punish yourself!'
   Already-Banned: '&c<player> is already banned!'
+  Already-IP-Banned: '&c<player> is already ip-banned!'
   Already-Muted: '&c<player> is already muted!'
   Not-Banned: '&c<player> is not banned, so they cannot be unbanned!'
+  Not-IP-Banned: '&c<player> is not IP-banned, so their IP cannot be unbanned!'
   Not-Muted: '&c<player> is not muted, so they cannot be unmuted!'
   Not-A-Number: '&cThe input must be a number!'
   Cannot-Kick-Offline: '&c<player> is offline and cannot be kicked!'
+  Cannot-Ban-IP: '&cCannot IP-Ban <player> because they are offline and their IP is unknown.'

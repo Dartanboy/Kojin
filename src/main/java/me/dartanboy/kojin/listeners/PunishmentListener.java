@@ -23,6 +23,19 @@ public class PunishmentListener implements Listener {
     public void onPreLogin(AsyncPlayerPreLoginEvent event) {
         UUID uuid = event.getUniqueId();
 
+        // Don't allow players who have been IP banned to join even if they are on a new IP
+        // New IPs are not automatically blocked, however, mainly to keep unbanip simple.
+        Optional<Punishment> activeIPBan = plugin.getPunishmentService().getActiveIPBan(uuid);
+        if (activeIPBan.isPresent()) {
+            Punishment ban = activeIPBan.get();
+            event.setLoginResult(AsyncPlayerPreLoginEvent.Result.KICK_BANNED);
+            String message = StringUtils.colorize(plugin.getConfig().getString("Settings.IP-Ban.Punished-Message"))
+                    .replace("<reason>", ban.getReason());
+            event.setKickMessage(message);
+            return;
+        }
+
+        // Don't allow players who are banned to join
         Optional<Punishment> activeBan = plugin.getPunishmentService().getActiveBan(uuid);
         if (activeBan.isPresent()) {
             Punishment ban = activeBan.get();
@@ -33,6 +46,7 @@ public class PunishmentListener implements Listener {
             return;
         }
 
+        // Don't allow players who are temp banned to join
         Optional<Punishment> activeTempBan = plugin.getPunishmentService().getActiveTempBan(uuid);
         activeTempBan.ifPresent(ban -> {
             event.setLoginResult(AsyncPlayerPreLoginEvent.Result.KICK_BANNED);
@@ -41,6 +55,18 @@ public class PunishmentListener implements Listener {
                     .replace("<time>", ban.getExpiryAsString());
             event.setKickMessage(message);
         });
+
+        // Don't allow players to connect from a banned IP
+        String ip = event.getAddress().getHostAddress();
+        if (plugin.getPunishmentService().isIPBanned(ip)) {
+            event.setLoginResult(AsyncPlayerPreLoginEvent.Result.KICK_BANNED);
+            String reason = plugin.getPunishmentService().getIPBanReason(ip);
+            String message = StringUtils.colorize(
+                    plugin.getConfig().getString("Settings.IP-Ban.Punished-Message")
+            ).replace("<reason>", reason);
+
+            event.setKickMessage(message);
+        }
     }
 
     @EventHandler
@@ -48,6 +74,7 @@ public class PunishmentListener implements Listener {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
 
+        // Don't allow players who are muted to chat
         Optional<Punishment> activeMute = plugin.getPunishmentService().getActiveMute(uuid);
         if (activeMute.isPresent()) {
             event.setCancelled(true);
@@ -58,6 +85,7 @@ public class PunishmentListener implements Listener {
             return;
         }
 
+        // Don't allow players who are temp muted to chat
         Optional<Punishment> activeTempMute = plugin.getPunishmentService().getActiveTempMute(uuid);
         activeTempMute.ifPresent(mute -> {
             event.setCancelled(true);

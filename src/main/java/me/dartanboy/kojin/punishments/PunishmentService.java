@@ -37,6 +37,13 @@ public class PunishmentService {
         return result;
     }
 
+    public Optional<Punishment> getActiveIPBan(UUID uuid) {
+        return getPunishments(uuid).stream()
+                .filter(p -> !p.isExpired())
+                .filter(p -> p.getPunishmentType() == PunishmentType.IP_BAN)
+                .findFirst();
+    }
+
     public Optional<Punishment> getActiveBan(UUID uuid) {
         return getPunishments(uuid).stream()
                 .filter(p -> !p.isExpired())
@@ -85,6 +92,22 @@ public class PunishmentService {
 
     public void setPunishmentInactive(UUID punishmentId, UUID revokerUUID) {
         Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> kojinDB.setPunishmentInactive(punishmentId, revokerUUID));
+    }
+
+    public boolean isIPBanned(String ip) {
+        return kojinDB.isBanned(ip);
+    }
+
+    public String getIPBanReason(String ip) {
+        return kojinDB.getBanReason(ip);
+    }
+
+    public void banIP(String ip, String reason) {
+        kojinDB.banIp(ip, reason);
+    }
+
+    public void unbanIP(String ip) {
+        kojinDB.unbanIp(ip);
     }
 
     public List<Punishment> getPunishmentHistory(UUID uuid) {
