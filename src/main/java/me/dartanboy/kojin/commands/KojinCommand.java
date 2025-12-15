@@ -3,6 +3,7 @@ package me.dartanboy.kojin.commands;
 import me.dartanboy.kojin.Kojin;
 import me.dartanboy.kojin.punishments.Punisher;
 import me.dartanboy.kojin.punishments.Punishment;
+import me.dartanboy.kojin.punishments.gui.PunishGUI;
 import me.dartanboy.kojin.utils.OfflineUtils;
 import me.dartanboy.kojin.utils.PermissionUtils;
 import me.dartanboy.kojin.utils.StringUtils;
@@ -14,6 +15,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.Inventory;
 
 import java.util.Arrays;
 import java.util.List;
@@ -399,6 +401,37 @@ public class KojinCommand implements CommandExecutor {
         punisher.unmute(sender, target, targetName);
     }
 
+    private void handlePunish(CommandSender sender, String[] args) {
+        if (!checkPermission(sender, "kojin.punish")) {
+            return;
+        }
+
+        if (!(sender instanceof Player player)) {
+            sender.sendMessage(StringUtils.colorize(plugin.getConfig().getString("Messages.Must-Be-A-Player")));
+            return;
+        }
+
+        if (args.length < 2) {
+            sendSuggestion(sender, "/kojin punish <player>");
+            return;
+        }
+
+        String targetName = args[1];
+
+        OfflinePlayer target = OfflineUtils.getOfflinePlayerIfCached(targetName);
+
+        if (target == null) {
+            sender.sendMessage(
+                    StringUtils.colorize(plugin.getConfig().getString("Messages.Never-Joined"))
+                            .replace("<player>", targetName)
+            );
+            return;
+        }
+
+        Inventory inventory = PunishGUI.createPunishGUI(target.getName() == null ? targetName : target.getName());
+        player.openInventory(inventory);
+    }
+
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         if (args.length == 0) {
@@ -441,6 +474,9 @@ public class KojinCommand implements CommandExecutor {
                 return true;
             case "unbanip":
                 handleUnbanIP(sender, args);
+                return true;
+            case "punish":
+                handlePunish(sender, args);
                 return true;
             default:
                 sendSuggestion(sender, "/kojin help");
