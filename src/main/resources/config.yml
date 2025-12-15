@@ -11,6 +11,31 @@ Storage:
     Username: 'admin'
     Password: 'password'
 Settings:
+  Punish-GUI:
+    Title: '&f[&4Kojin&f] &cPunish &e<player>'
+    Punishment-Label-Item:
+      Name: '&6Choose A Punishment'
+      Type: PAPER
+    Selected-Item:
+      Type: EMERALD
+    Ban-IP-Item:
+      Name: '&e&lBAN IP'
+      Type: BLACK_WOOL
+    Ban-Item:
+      Name: '&e&lBAN'
+      Type: RED_WOOL
+    Temp-Ban-Item:
+      Name: '&e&lTEMP BAN'
+      Type: ORANGE_WOOL
+    Mute-Item:
+      Name: '&e&lMUTE'
+      Type: GRAY_WOOL
+    Temp-Mute-Item:
+      Name: '&e&lTEMP MUTE'
+      Type: LIGHT_GRAY_WOOL
+    Kick-Item:
+      Name: '&e&lKICK'
+      Type: YELLOW_WOOL
   # If a Punishment is given without a reason, what should show?
   Default-Reason: 'Unspecified'
   Ban:
@@ -105,6 +130,7 @@ Settings:
     &fPunisher: &e<punisher>
     &fRevoked By: &e<revoker>
 Messages:
+  Must-Be-A-Player: '&cYou must be a Player to do that!'
   No-Permission: '&cInsufficient permissions.'
   Incorrect-Args: '&cIncorrect args! Try &e<suggestion>'
   Never-Joined: '&c<player> has never joined the server before! You cannot punish them!'
